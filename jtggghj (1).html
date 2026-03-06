@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Space 🌸</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background: linear-gradient(135deg,#ffd6e8,#e7dcff,#dff5e1);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:20px;
+}
+
+.container{
+  width:95%;
+  max-width:100%;
+  height:95vh;
+  padding:20px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+}
+
+h1{text-align:center; margin-bottom:10px;}
+p{text-align:center; margin-bottom:20px;}
+
+/* Abas das disciplinas */
+.tabs{
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:20px;
+}
+
+.tab{
+  flex:1;
+  padding:10px;
+  margin:0 5px;
+  background:#f5e6ff;
+  text-align:center;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.tab.active{
+  background:#d6b3ff;
+}
+
+/* Conteúdo de cada disciplina */
+.tab-content{
+  display:none;
+  flex-direction:column;
+  gap:15px;
+  flex:1;
+}
+
+.tab-content.active{
+  display:flex;
+}
+
+/* Áreas internas */
+textarea{
+  width:100%;
+  flex:1;
+  min-height:150px; /* maior espaço */
+  font-size:16px;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  resize:none;
+}
+
+/* Cronograma */
+.cronograma table{
+  width:100%;
+  border-collapse: collapse;
+  margin-bottom:10px;
+}
+
+.cronograma th, .cronograma td{
+  border:1px solid #ddd;
+  padding:8px;
+  text-align:left;
+  border-radius:5px;
+}
+
+.cronograma input{
+  padding:8px;
+  margin-right:5px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+.cronograma button{
+  padding:8px 12px;
+  border:none;
+  background:#d6b3ff;
+  color:#333;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+/* Checklist */
+.checklist{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.checklist label{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-weight:bold;
+}
+
+/* Botão salvar fixo no canto inferior direito */
+#btnSalvar{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  background:#d6b3ff;
+  color:#333;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  z-index:1000;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h1>Study Space 🌸</h1>
+<p>Escolha uma disciplina para estudar</p>
+
+<!-- Abas -->
+<div class="tabs">
+  <div class="tab active" onclick="openTab('anat')">🫀 Anatomia</div>
+  <div class="tab" onclick="openTab('fisio')">🧬 Fisiologia</div>
+  <div class="tab" onclick="openTab('saude')">📜 Saúde da Mulher</div>
+</div>
+
+<!-- Conteúdos -->
+<div id="anat" class="tab-content active">
+  <h3>Anatomia Geral</h3>
+  <textarea id="anatNotas" placeholder="Anotações da aula"></textarea>
+  <textarea id="anatResumo" placeholder="Resumo semanal"></textarea>
+  <div class="cronograma">
+    <h4>Cronograma</h4>
+    <table id="tabelaCronoAnat">
+      <thead><tr><th>Data</th><th>Assunto</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <input type="date" id="dataAnat">
+    <input type="text" id="assuntoAnat" placeholder="Assunto/Disciplina">
+    <button onclick="adicionarCrono('anat')">Adicionar</button>
+  </div>
+  <div class="checklist">
+    <label><input type="checkbox" id="anatEstudo"> Estudo</label>
+    <label><input type="checkbox" id="anatRevisao"> Revisão</label>
+  </div>
+</div>
+
+<div id="fisio" class="tab-content">
+  <h3>Fisiologia Humana</h3>
+  <textarea id="fisioNotas" placeholder="Anotações da aula"></textarea>
+  <textarea id="fisioResumo" placeholder="Resumo semanal"></textarea>
+  <div class="cronograma">
+    <h4>Cronograma</h4>
+    <table id="tabelaCronoFisio">
+      <thead><tr><th>Data</th><th>Assunto</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <input type="date" id="dataFisio">
+    <input type="text" id="assuntoFisio" placeholder="Assunto/Disciplina">
+    <button onclick="adicionarCrono('fisio')">Adicionar</button>
+  </div>
+  <div class="checklist">
+    <label><input type="checkbox" id="fisioEstudo"> Estudo</label>
+    <label><input type="checkbox" id="fisioRevisao"> Revisão</label>
+  </div>
+</div>
+
+<div id="saude" class="tab-content">
+  <h3>Saúde da Mulher</h3>
+  <textarea id="saudeNotas" placeholder="Anotações da aula"></textarea>
+  <textarea id="saudeResumo" placeholder="Resumo semanal"></textarea>
+  <div class="cronograma">
+    <h4>Cronograma</h4>
+    <table id="tabelaCronoSaude">
+      <thead><tr><th>Data</th><th>Assunto</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <input type="date" id="dataSaude">
+    <input type="text" id="assuntoSaude" placeholder="Assunto/Disciplina">
+    <button onclick="adicionarCrono('saude')">Adicionar</button>
+  </div>
+  <div class="checklist">
+    <label><input type="checkbox" id="saudeEstudo"> Estudo</label>
+    <label><input type="checkbox" id="saudeRevisao"> Revisão</label>
+  </div>
+</div>
+
+</div>
+
+<!-- Botão salvar fixo -->
+<button id="btnSalvar" onclick="salvar()">💾 Salvar</button>
+
+<script>
+// Abas
+function openTab(tabId){
+  document.querySelectorAll('.tab').forEach(tab=>tab.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+  document.querySelector(`.tab[onclick="openTab('${tabId}')"]`).classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+// Cronograma
+function adicionarCrono(tab){
+  let dataInput = document.getElementById('data'+capitalize(tab));
+  let assuntoInput = document.getElementById('assunto'+capitalize(tab));
+  let tabela = document.getElementById('tabelaCrono'+capitalize(tab)).querySelector('tbody');
+
+  if(dataInput.value && assuntoInput.value){
+    let novaLinha = tabela.insertRow();
+    let celData = novaLinha.insertCell(0);
+    let celAssunto = novaLinha.insertCell(1);
+
+    celData.textContent = dataInput.value;
+    celAssunto.textContent = assuntoInput.value;
+
+    salvarCrono(tab);
+    dataInput.value = '';
+    assuntoInput.value = '';
+  }
+}
+
+// Salvamento automático
+function salvar(){
+  const materias = ['anat','fisio','saude'];
+  materias.forEach(m=>{
+    localStorage.setItem(m+'Notas', document.getElementById(m+'Notas').value);
+    localStorage.setItem(m+'Resumo', document.getElementById(m+'Resumo').value);
+    localStorage.setItem(m+'Estudo', document.getElementById(m+'Estudo').checked);
+    localStorage.setItem(m+'Revisao', document.getElementById(m+'Revisao').checked);
+    salvarCrono(m);
+  });
+}
+
+// Cronograma para localStorage
+function salvarCrono(tab){
+  let tabela = document.getElementById('tabelaCrono'+capitalize(tab));
+  let linhas = [];
+  tabela.querySelectorAll('tbody tr').forEach(tr=>{
+    let data = tr.cells[0].textContent;
+    let assunto = tr.cells[1].textContent;
+    linhas.push({data,assunto});
+  });
+  localStorage.setItem(tab+'Crono', JSON.stringify(linhas));
+}
+
+// Carregar dados salvos
+function carregar(){
+  const materias = ['anat','fisio','saude'];
+  materias.forEach(m=>{
+    let notas = localStorage.getItem(m+'Notas');
+    let resumo = localStorage.getItem(m+'Resumo');
+    let estudo = localStorage.getItem(m+'Estudo');
+    let revisao = localStorage.getItem(m+'Revisao');
+    let crono = localStorage.getItem(m+'Crono');
+
+    if(notas) document.getElementById(m+'Notas').value = notas;
+    if(resumo) document.getElementById(m+'Resumo').value = resumo;
+    if(estudo) document.getElementById(m+'Estudo').checked = estudo==='true';
+    if(revisao) document.getElementById(m+'Revisao').checked = revisao==='true';
+
+    if(crono){
+      let linhas = JSON.parse(crono);
+      let tabela = document.getElementById('tabelaCrono'+capitalize(m)).querySelector('tbody');
+      linhas.forEach(l=>{
+        let novaLinha = tabela.insertRow();
+        let celData = novaLinha.insertCell(0);
+        let celAssunto = novaLinha.insertCell(1);
+        celData.textContent = l.data;
+        celAssunto.textContent = l.assunto;
+      });
+    }
+  });
+}
+
+// Auto-save ao digitar ou marcar checkbox
+document.querySelectorAll('textarea').forEach(t=>{
+  t.addEventListener('input', salvar);
+});
+document.querySelectorAll('input[type=checkbox]').forEach(c=>{
+  c.addEventListener('change', salvar);
+});
+
+// Inicializa
+carregar();
+
+function capitalize(str){return str.charAt(0).toUpperCase() + str.slice(1);}
+</script>
+
+</body>
+</html>
